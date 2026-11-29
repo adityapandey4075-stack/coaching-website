@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Scholars Academy | Premier JEE, NEET & Board Coaching</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display for luxury academic accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        primary: 'var(--color-primary)',
+                        primaryDark: 'var(--color-primary-dark)',
+                        accent: 'var(--color-accent)',
+                        accentLight: 'var(--color-accent-light)',
+                        surface: 'var(--color-surface)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Dynamic CSS Variables for Theme Switcher */
+        :root {
+            --color-primary: #0f172a;       /* Royal Navy */
+            --color-primary-dark: #020617;
+            --color-accent: #d97706;        /* Warm Amber Gold */
+            --color-accent-light: #fef3c7;
+            --color-surface: #f8fafc;
+        }
+
+        [data-theme="emerald"] {
+            --color-primary: #064e3b;       /* Emerald Slate */
+            --color-primary-dark: #022c22;
+            --color-accent: #0d9488;        /* Teal Gold/Cyan Accent */
+            --color-accent-light: #ccfbf1;
+            --color-surface: #f0fdf4;
+        }
+
+        [data-theme="crimson"] {
+            --color-primary: #4c0519;       /* Deep Crimson */
+            --color-primary-dark: #28020d;
+            --color-accent: #e11d48;        /* Rose Gold / Crimson Accent */
+            --color-accent-light: #ffe4e6;
+            --color-surface: #fff1f2;
+        }
+
+        /* Custom Smooth Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Subtle glassmorphism */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-accent selection:text-white">
+
+    <!-- Top Live Announcement Ticker -->
+    <div class="bg-primary text-white text-xs sm:text-sm py-2.5 px-4 text-center relative z-50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-accent text-white">
+                Notice
+            </span>
+            <p id="display-announcement" class="font-medium tracking-wide">
+                Admissions Open for 2027-28 JEE, NEET & Board Foundation Batches — Register for Free Scholarship Cum Demo Test!
+            </p>
+        </div>
+    </div>
+
+    <!-- Sticky Header & Navigation -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Institute Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-primary text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="graduation-cap" class="w-6 h-6 text-accent"></i>
+                    </div>
+                    <div>
+                        <span id="display-institute-name" class="block text-lg sm:text-xl font-extrabold tracking-tight text-primary leading-tight">
+                            Apex Scholars Academy
+                        </span>
+                        <span id="display-tagline" class="block text-[11px] sm:text-xs font-medium text-slate-500 tracking-wide">
+                            Excellence in JEE, NEET & Boards
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#courses" class="hover:text-primary transition-colors">Courses & Batches</a>
+                    <a href="#results" class="hover:text-primary transition-colors">Toppers & Results</a>
+                    <a href="#faculty" class="hover:text-primary transition-colors">Faculty & Edge</a>
+                    <a href="#reviews" class="hover:text-primary transition-colors">Reviews</a>
+                    <a href="#contact" class="hover:text-primary transition-colors">Contact</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openEnquiryModal('Free Demo Class')" class="bg-primary hover:bg-primaryDark text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-xl shadow-sm hover:shadow transition-all flex items-center gap-2">
+                        <i data-lucide="calendar-check" class="w-4 h-4 text-accent"></i>
+                        <span>Book Free Demo</span>
+                    </button>
+
+                    <!-- Owner Panel Lock Trigger -->
+                    <button onclick="openOwnerAuth()" title="Owner Settings Panel" class="p-2.5 rounded-xl border border-slate-200 text-slate-500 hover:text-primary hover:bg-slate-100 transition-colors" aria-label="Owner Settings Panel">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Toggle Menu">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#courses" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Courses & Batches</a>
+            <a href="#results" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Toppers & Results</a>
+            <a href="#faculty" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Faculty & Facilities</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Student Reviews</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Contact & Location</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-primary text-white pt-14 pb-20 sm:pt-20 sm:pb-28 transition-colors duration-300">
+        <!-- Decorative Subtle Background Shapes -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-accent blur-3xl"></div>
+            <div class="absolute bottom-0 left-10 w-80 h-80 rounded-full bg-white blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 space-y-6 fade-up">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs sm:text-sm font-semibold text-accentLight">
+                        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                        <span>Admissions Open • Academic Session 2027-28</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+                        Shaping India’s Future <span class="font-serif italic text-accent">Engineers, Doctors</span> & Board Toppers.
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Personalized mentorship from senior IIT-NIT & Medical alumni, strictly capped batch sizes of 30 students, and rigorous NCERT + Olympiad aligned test series.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <button onclick="openEnquiryModal('Free Demo Class')" class="bg-accent hover:opacity-95 text-white font-bold px-7 py-4 rounded-2xl shadow-lg shadow-black/20 hover:-translate-y-0.5 transition-all flex items-center gap-2.5 text-sm sm:text-base">
+                            <span>Book Free Demo Class</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                        <a href="#courses" class="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-6 py-4 rounded-2xl transition-all text-sm sm:text-base">
+                            Explore Batches & Fees
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics Bar -->
+                    <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-white/15">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">98.4%</p>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Board Pass & 90%+ Scorers</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-accent">450+</p>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">JEE & NEET Selections</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">12+ Yrs</p>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Academic Excellence</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Showcase Card -->
+                <div class="lg:col-span-5 fade-up">
+                    <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-accent">2026 Hall of Fame</span>
+                                <h3 class="text-lg font-bold text-primary">Recent National Toppers</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-accentLight text-accent flex items-center justify-center">
+                                <i data-lucide="trophy" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3.5">
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-primary text-white font-bold flex items-center justify-center text-sm">AS</div>
+                                    <div>
+                                        <p class="font-bold text-sm text-slate-900">Aarav Sharma</p>
+                                        <p class="text-xs text-slate-500">2-Year Classroom Program</p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs">AIR 42 • JEE Adv</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-primary text-white font-bold flex items-center justify-center text-sm">AP</div>
+                                    <div>
+                                        <p class="font-bold text-sm text-slate-900">Ananya Pandey</p>
+                                        <p class="text-xs text-slate-500">Target Medical Batch</p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">695/720 • NEET</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-primary text-white font-bold flex items-center justify-center text-sm">RV</div>
+                                    <div>
+                                        <p class="font-bold text-sm text-slate-900">Rohan Verma</p>
+                                        <p class="text-xs text-slate-500">ISC Science Stream</p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 font-bold text-xs">99.2% • Class 12</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span>Up to 90% Merit Scholarship Available</span>
+                            <button onclick="openEnquiryModal('Scholarship Cum Admission Test')" class="text-primary font-bold hover:underline">Apply Now →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses & Batches Section -->
+    <section id="courses" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 fade-up">
+                <span class="text-xs font-bold uppercase tracking-widest text-accent">Academic Programs</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-primary mt-2">Structured Courses & Live Batch Status</h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Choose from our meticulously designed classroom programs with transparent fee structures, small batch sizes, and real-time seat availability.
+                </p>
+            </div>
+
+            <!-- Dynamic Courses Grid -->
+            <div id="courses-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Rendered via JavaScript from state -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Toppers & Results Showcase -->
+    <section id="results" class="py-20 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 fade-up">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-accent">Proven Track Record</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-primary mt-2">Our Pride: Toppers & Rankers</h2>
+                </div>
+                <p class="text-slate-600 text-sm max-w-md">
+                    Consistent top All-India Ranks in JEE Main/Advanced, NEET-UG, and 95%+ scores in CBSE & ISC Board Examinations.
+                </p>
+            </div>
+
+            <!-- Dynamic Toppers Grid -->
+            <div id="toppers-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Rendered via JavaScript from state -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty & Facilities Section -->
+    <section id="faculty" class="py-20 bg-surface transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 fade-up">
+                <span class="text-xs font-bold uppercase tracking-widest text-accent">The Academic Advantage</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-primary mt-2">Why Parents & Toppers Trust Us</h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Unlike crowded coaching factories, we focus on individual attention, conceptual clarity, and daily doubt resolution.
+                </p>
+            </div>
+
+            <!-- 4 Key Pillars -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow fade-up">
+                    <div class="w-12 h-12 rounded-xl bg-primary text-accent flex items-center justify-center mb-4">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-primary">IIT, NIT & MD Faculty</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Learn directly from senior HODs with 10–18 years of experience producing top 100 All-India Ranks.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow fade-up">
+                    <div class="w-12 h-12 rounded-xl bg-primary text-accent flex items-center justify-center mb-4">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-primary">Capped Batch of 30</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Strictly limited strength per batch ensures every student interacts directly with teachers daily.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow fade-up">
+                    <div class="w-12 h-12 rounded-xl bg-primary text-accent flex items-center justify-center mb-4">
+                        <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-primary">Weekly CBT & Board Tests</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Bi-weekly NTA-pattern Computer Based Tests & subjective board mock papers with instant SMS reports.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow fade-up">
+                    <div class="w-12 h-12 rounded-xl bg-primary text-accent flex items-center justify-center mb-4">
+                        <i data-lucide="help-circle" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-primary">1-on-1 Doubt Counters</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Dedicated afternoon doubt-clearing desks and quiet air-conditioned self-study library rooms.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Senior Faculty Profiles -->
+            <div class="grid md:grid-cols-3 gap-6 fade-up">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-primary text-white font-serif font-bold text-xl flex items-center justify-center shrink-0">
+                        Dr. R
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-accent">HOD Physics</span>
+                        <h4 class="font-bold text-slate-900 text-base">Er. Rajeshwar Mishra</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">B.Tech, IIT Kanpur • 15+ Yrs Exp.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-primary text-white font-serif font-bold text-xl flex items-center justify-center shrink-0">
+                        Dr. S
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-accent">HOD Biology (NEET)</span>
+                        <h4 class="font-bold text-slate-900 text-base">Dr. Sunita Srivastava</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">MBBS, KGMU Lucknow • 12+ Yrs Exp.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-primary text-white font-serif font-bold text-xl flex items-center justify-center shrink-0">
+                        Prof. V
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-accent">HOD Mathematics</span>
+                        <h4 class="font-bold text-slate-900 text-base">Prof. Vikramaditya Sen</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">M.Sc. Gold Medalist • 14+ Yrs Exp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student & Parent Reviews Section -->
+    <section id="reviews" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <!-- Left Column: Rating Summary & Add Review Form -->
+                <div class="lg:col-span-5 space-y-6 fade-up">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-accent">Testimonials</span>
+                        <h2 class="text-3xl font-extrabold text-primary mt-2">Parent & Student Reviews</h2>
+                    </div>
+
+                    <!-- 5-Star Summary Card -->
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 flex items-center gap-5">
+                        <div class="text-center pr-5 border-r border-slate-200">
+                            <p id="avg-rating-display" class="text-4xl font-extrabold text-primary">4.9</p>
+                            <div class="flex text-amber-400 mt-1 justify-center">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p id="total-reviews-count" class="text-xs text-slate-500 mt-1">Based on 320+ reviews</p>
+                        </div>
+                        <div class="text-sm text-slate-600 space-y-1">
+                            <p class="font-semibold text-slate-900">Verified Academic Feedback</p>
+                            <p class="text-xs leading-relaxed">Rated #1 in Lucknow for personal doubt mentoring & transparent parent-teacher reporting.</p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Submit Review Form -->
+                    <form id="review-form" onsubmit="handleReviewSubmit(event)" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+                        <h3 class="font-bold text-primary text-lg">Share Your Experience</h3>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Your Name *</label>
+                            <input type="text" id="rev-name" required placeholder="e.g., Mrs. Kavita Joshi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-primary">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Role / Batch *</label>
+                                <input type="text" id="rev-role" required placeholder="Parent (Class 12)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-primary">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Rating</label>
+                                <select id="rev-rating" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-primary bg-white">
+                                    <option value="5">★★★★★ (5.0)</option>
+                                    <option value="4">★★★★☆ (4.0)</option>
+                                    <option value="3">★★★☆☆ (3.0)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Your Review *</label>
+                            <textarea id="rev-text" rows="3" required placeholder="Write about faculty, doubt sessions, or test series..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-primary"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-primary hover:bg-primaryDark text-white font-semibold py-3 rounded-xl text-sm transition-colors">
+                            Post Verified Review
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Reviews List -->
+                <div id="reviews-list" class="lg:col-span-7 space-y-4 fade-up">
+                    <!-- Rendered dynamically via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <footer id="contact" class="bg-primaryDark text-slate-300 pt-16 pb-10 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand Info -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                            <i data-lucide="graduation-cap" class="w-6 h-6 text-accent"></i>
+                        </div>
+                        <span id="footer-institute-name" class="text-xl font-extrabold text-white">Apex Scholars Academy</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+                        Dedicated to nurturing analytical thinking and exam confidence for JEE (Main & Advanced), NEET-UG, and Class 10 & 12 Board examinations.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="openEnquiryModal('Free Demo Class')" class="bg-accent text-white font-semibold px-5 py-2.5 rounded-xl text-sm hover:opacity-95 transition">
+                            Book Free Demo
+                        </button>
+                        <a id="whatsapp-link" href="https://wa.me/919876543210?text=Hello%20Apex%20Scholars%20Academy,%20I%20would%20like%20to%20enquire%20about%20admissions." target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 transition">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>WhatsApp Chat</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#courses" class="hover:text-accent transition-colors">JEE Main & Advanced</a></li>
+                        <li><a href="#courses" class="hover:text-accent transition-colors">NEET-UG Medical Batch</a></li>
+                        <li><a href="#courses" class="hover:text-accent transition-colors">Class 10 & 12 CBSE/ISC</a></li>
+                        <li><a href="#results" class="hover:text-accent transition-colors">Toppers & Hall of Fame</a></li>
+                        <li><button onclick="openOwnerAuth()" class="hover:text-accent transition-colors inline-flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Owner Admin Login</button></li>
+                    </ul>
+                </div>
+
+                <!-- Campus Contact Details -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider">Campus & Timings</h4>
+                    <div class="space-y-3 text-sm">
+                        <p class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-accent shrink-0 mt-0.5"></i>
+                            <span id="display-address">2nd Floor, Vidya Bhawan, Hazratganj Main Road, Lucknow, Uttar Pradesh 226001</span>
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-accent shrink-0"></i>
+                            <span id="display-phone">+91 98765 43210</span>
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <i data-lucide="clock" class="w-5 h-5 text-accent shrink-0"></i>
+                            <span>Mon – Sat: 7:30 AM – 8:30 PM (Sun: Test Series)</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+                <p>© 2026 <span id="copyright-name">Apex Scholars Academy</span>. All Rights Reserved.</p>
+                <p>Designed for Academic Excellence • Powered by No-Code Campus CMS</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Quick Button -->
+    <a id="floating-whatsapp" href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-30 bg-emerald-600 hover:bg-emerald-500 text-white p-3.5 rounded-full shadow-xl hover:scale-105 transition-transform flex items-center justify-center">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </a>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: FREE DEMO / COURSE ENQUIRY MODAL                             -->
+    <!-- ===================================================================== -->
+    <div id="enquiry-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative animate-fadeIn">
+            <button onclick="closeModal('enquiry-modal')" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div id="enquiry-form-container">
+                <span class="inline-block px-3 py-1 rounded-full bg-accentLight text-accent font-bold text-xs mb-2">
+                    2027-28 Admissions
+                </span>
+                <h3 id="enquiry-modal-title" class="text-2xl font-extrabold text-primary">Book Free Demo Class</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                    Fill in your details below. Our academic counselor will call you within 2 hours to schedule your demo & scholarship test.
+                </p>
+
+                <form onsubmit="handleEnquirySubmit(event)" class="space-y-4 mt-5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Student Full Name *</label>
+                        <input type="text" id="enq-name" required placeholder="Enter student name" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-primary">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile / WhatsApp Number *</label>
+                        <input type="tel" id="enq-phone" required pattern="[0-9+\s-]{10,15}" placeholder="+91 98XXX XXXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-primary">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Target Course / Class *</label>
+                        <select id="enq-course" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-primary bg-white">
+                            <!-- Populated dynamically with available courses -->
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred Batch Timing</label>
+                        <select id="enq-batch" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-primary bg-white">
+                            <option value="Morning Batch (7:30 AM - 11:30 AM)">Morning Batch (7:30 AM - 11:30 AM)</option>
+                            <option value="Evening Batch (4:00 PM - 7:30 PM)">Evening Batch (4:00 PM - 7:30 PM)</option>
+                            <option value="Weekend Foundation Batch">Weekend Foundation Batch</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full bg-primary hover:bg-primaryDark text-white font-bold py-3.5 rounded-xl text-sm shadow-md transition-all">
+                        Confirm Free Demo Slot
+                    </button>
+                </form>
+            </div>
+
+            <!-- Instant Confirmation State -->
+            <div id="enquiry-success-container" class="hidden text-center py-6 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold text-primary">Registration Confirmed!</h3>
+                <p id="enquiry-success-msg" class="text-sm text-slate-600 leading-relaxed">
+                    Thank you! Your free demo class request has been registered.
+                </p>
+                <button onclick="closeModal('enquiry-modal')" class="bg-primary text-white font-semibold px-6 py-2.5 rounded-xl text-sm">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: OWNER PANEL LOGIN MODAL                                      -->
+    <!-- ===================================================================== -->
+    <div id="owner-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeModal('owner-auth-modal')" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-primary text-accent flex items-center justify-center mb-4">
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-primary">Owner Settings Panel</h3>
+            <p class="text-xs text-slate-500 mt-1">
+                Enter your administrator password to customize institute details, fees, seat availability, and toppers without coding.
+            </p>
+
+            <div class="mt-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">
+                <strong>Demo Password:</strong> <code class="font-mono font-bold">admin123</code>
+            </div>
+
+            <form onsubmit="verifyOwnerLogin(event)" class="mt-4 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Admin Password</label>
+                    <input type="password" id="owner-password-input" required placeholder="Enter password..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-primary">
+                    <p id="owner-auth-error" class="hidden text-xs text-rose-600 font-semibold mt-1.5">Incorrect password. Try 'admin123'.</p>
+                </div>
+
+                <button type="submit" class="w-full bg-primary hover:bg-primaryDark text-white font-bold py-3 rounded-xl text-sm transition">
+                    Unlock No-Code Studio
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: NO-CODE OWNER SETTINGS STUDIO (DRAWER / FULL MODAL)          -->
+    <!-- ===================================================================== -->
+    <div id="owner-studio-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+        <div class="bg-white rounded-3xl max-w-4xl mx-auto shadow-2xl border border-slate-200 overflow-hidden my-4">
+            <!-- Studio Header -->
+            <div class="bg-primary text-white px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-accent text-white flex items-center justify-center">
+                        <i data-lucide="sliders" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold">No-Code Owner Settings Studio</h3>
+                        <p class="text-xs text-slate-300">Changes save automatically to your browser & update the live website immediately.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="resetAllDefaults()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-rose-600 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span>Reset to Default</span>
+                    </button>
+                    <button onclick="closeModal('owner-studio-modal')" class="px-4 py-2 rounded-xl bg-accent text-white text-xs font-bold hover:opacity-95 transition">
+                        Done & View Site
+                    </button>
+                </div>
+            </div>
+
+            <!-- Studio Tabs -->
+            <div class="flex border-b border-slate-200 bg-slate-50 px-6 overflow-x-auto">
+                <button onclick="switchOwnerTab('general')" id="tab-btn-general" class="owner-tab-btn px-4 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-primary text-primary whitespace-nowrap">
+                    1. Branding & Theme
+                </button>
+                <button onclick="switchOwnerTab('courses')" id="tab-btn-courses" class="owner-tab-btn px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-primary whitespace-nowrap">
+                    2. Courses, Fees & Seats
+                </button>
+                <button onclick="switchOwnerTab('toppers')" id="tab-btn-toppers" class="owner-tab-btn px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-primary whitespace-nowrap">
+                    3. Toppers & Results
+                </button>
+                <button onclick="switchOwnerTab('enquiries')" id="tab-btn-enquiries" class="owner-tab-btn px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-primary whitespace-nowrap">
+                    4. Demo Leads (<span id="leads-badge">0</span>)
+                </button>
+            </div>
+
+            <!-- Studio Content Body -->
+            <div class="p-6 sm:p-8 max-h-[75vh] overflow-y-auto">
+                <!-- TAB 1: BRANDING, ANNOUNCEMENT & THEME -->
+                <div id="owner-tab-general" class="owner-tab-content space-y-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Theme Color Palette</label>
+                        <div class="grid sm:grid-cols-3 gap-3">
+                            <button type="button" onclick="updateTheme('navy')" class="theme-choice p-3.5 rounded-2xl border-2 border-slate-200 hover:border-slate-400 flex items-center gap-3 text-left transition" data-theme-choice="navy">
+                                <span class="w-8 h-8 rounded-full bg-[#0f172a] border-2 border-[#d97706] shrink-0"></span>
+                                <div>
+                                    <p class="font-bold text-xs text-slate-900">Royal Navy & Gold</p>
+                                    <p class="text-[11px] text-slate-500">Classic Luxury Academic</p>
+                                </div>
+                            </button>
+
+                            <button type="button" onclick="updateTheme('emerald')" class="theme-choice p-3.5 rounded-2xl border-2 border-slate-200 hover:border-slate-400 flex items-center gap-3 text-left transition" data-theme-choice="emerald">
+                                <span class="w-8 h-8 rounded-full bg-[#064e3b] border-2 border-[#0d9488] shrink-0"></span>
+                                <div>
+                                    <p class="font-bold text-xs text-slate-900">Emerald & Slate</p>
+                                    <p class="text-[11px] text-slate-500">Modern STEM & Medical</p>
+                                </div>
+                            </button>
+
+                            <button type="button" onclick="updateTheme('crimson')" class="theme-choice p-3.5 rounded-2xl border-2 border-slate-200 hover:border-slate-400 flex items-center gap-3 text-left transition" data-theme-choice="crimson">
+                                <span class="w-8 h-8 rounded-full bg-[#4c0519] border-2 border-[#e11d48] shrink-0"></span>
+                                <div>
+                                    <p class="font-bold text-xs text-slate-900">Deep Crimson & Ivory</p>
+                                    <p class="text-[11px] text-slate-500">Prestigious Heritage</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Institute Name</label>
+                            <input type="text" id="edit-institute-name" oninput="saveGeneralSettings()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Tagline</label>
+                            <input type="text" id="edit-tagline" oninput="saveGeneralSettings()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Top Announcement Banner Text</label>
+                        <input type="text" id="edit-announcement" oninput="saveGeneralSettings()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Contact Phone & WhatsApp</label>
+                            <input type="text" id="edit-phone" oninput="saveGeneralSettings()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Campus Address</label>
+                            <input type="text" id="edit-address" oninput="saveGeneralSettings()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: COURSES, FEES & SEAT AVAILABILITY -->
+                <div id="owner-tab-courses" class="owner-tab-content hidden space-y-5">
+                    <p class="text-xs text-slate-500">Edit annual course fees, batch timings, or toggle real-time seat availability badges.</p>
+                    <div id="owner-courses-editor" class="space-y-4">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- TAB 3: TOPPERS & ANNOUNCEMENTS MANAGER -->
+                <div id="owner-tab-toppers" class="owner-tab-content hidden space-y-6">
+                    <form onsubmit="addNewTopper(event)" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 grid sm:grid-cols-4 gap-3 items-end">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Student Name</label>
+                            <input type="text" id="new-topper-name" required placeholder="e.g., Priya Nair" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Rank / Score</label>
+                            <input type="text" id="new-topper-score" required placeholder="e.g., AIR 89 / 98.8%" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Exam Badge</label>
+                            <input type="text" id="new-topper-exam" required placeholder="e.g., JEE Advanced" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                        </div>
+                        <button type="submit" class="bg-primary text-white font-bold py-2 px-4 rounded-xl text-sm hover:bg-primaryDark transition">
+                            + Add Topper
+                        </button>
+                    </form>
+
+                    <div id="owner-toppers-list" class="grid sm:grid-cols-2 gap-3">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- TAB 4: DEMO ENQUIRY LEADS -->
+                <div id="owner-tab-enquiries" class="owner-tab-content hidden space-y-4">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs text-slate-500">Students who booked a Free Demo Class via your website:</p>
+                        <button onclick="clearLeads()" class="text-xs text-rose-600 font-semibold hover:underline">Clear All Leads</button>
+                    </div>
+                    <div id="owner-leads-list" class="space-y-3">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- APPLICATION LOGIC & STATE PERSISTENCE                                 -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_KEY = 'apex_scholars_academy_state_v1';
+
+        // Default Initial State
+        const defaultState = {
+            theme: 'navy',
+            instituteName: 'Apex Scholars Academy',
+            tagline: 'Excellence in JEE, NEET & Boards',
+            announcement: 'Admissions Open for 2027-28 JEE, NEET & Board Foundation Batches — Register for Free Scholarship Cum Demo Test!',
+            phone: '+91 98765 43210',
+            address: '2nd Floor, Vidya Bhawan, Hazratganj Main Road, Lucknow, Uttar Pradesh 226001',
+            courses: [
+                {
+                    id: 'jee-target',
+                    badge: 'Engineering • Class 11 & 12',
+                    title: 'IIT-JEE (Main & Advanced)',
+                    description: 'Comprehensive 2-year & 1-year classroom coaching with weekly NTA CBT mocks, rank booster workshops, and daily DPP discussions.',
+                    timing: 'Mon–Sat • 4:00 PM – 7:30 PM',
+                    fee: '₹85,000 / year',
+                    status: 'Seats Filling Fast',
+                    highlights: ['Physics, Chemistry & Maths HODs', '48 Full-Length CBT Mock Tests', 'Printed Concept Modules & PYQs']
+                },
+                {
+                    id: 'neet-ug',
+                    badge: 'Medical • Class 11, 12 & Dropper',
+                    title: 'NEET-UG Medical Mastery',
+                    description: 'Line-by-line NCERT mastery for Biology, Physics & Chemistry with assertion-reason drills and All-India Medical Test Series.',
+                    timing: 'Mon–Sat • 8:00 AM – 12:00 PM',
+                    fee: '₹80,000 / year',
+                    status: 'Open',
+                    highlights: ['NCERT Word-by-Word Question Bank', '1-on-1 Doubt Resolution Desk', 'Weekly OMR Speed & Accuracy Tests']
+                },
+                {
+                    id: 'boards-10-12',
+                    badge: 'CBSE & ISC • Class 10 & 12',
+                    title: 'Board Toppers Batch (10th & 12th)',
+                    description: 'Result-oriented board preparation focusing on step-wise answer presentation, sample paper marathons, and pre-board evaluations.',
+                    timing: 'Mon–Fri • 4:30 PM – 6:30 PM',
+                    fee: '₹42,000 / year',
+                    status: 'Seats Filling Fast',
+                    highlights: ['CBSE & ISC Marking Scheme Focus', 'Monthly Parent-Teacher Progress Meet', '15+ Evaluated Board Mock Papers']
+                }
+            ],
+            toppers: [
+                { id: 1, name: 'Aarav Sharma', score: 'AIR 42 (99.94%ile)', exam: 'JEE Advanced', batch: '2-Yr Classroom' },
+                { id: 2, name: 'Ananya Pandey', score: '695 / 720 Marks', exam: 'NEET-UG', batch: 'Target Medical' },
+                { id: 3, name: 'Rohan Verma', score: '99.2% Aggregate', exam: 'ISC Class 12', batch: 'Science Stream' },
+                { id: 4, name: 'Meera Kulkarni', score: '98.8% Aggregate', exam: 'CBSE Class 10', batch: 'Foundation Batch' }
+            ],
+            reviews: [
+                {
+                    id: 101,
+                    name: 'Dr. Alok Srivastava',
+                    role: 'Parent of JEE Topper',
+                    rating: 5,
+                    text: 'Unlike big commercial institutes where weak students are ignored, Apex Scholars kept batch sizes small. Rajeshwar Sir personally mentored my son through Physics doubts.',
+                    date: '2 weeks ago'
+                },
+                {
+                    id: 102,
+                    name: 'Sneha Tripathi',
+                    role: 'NEET 685 Scorer',
+                    rating: 5,
+                    text: 'The weekly OMR mock tests and NCERT revision sheets were a game changer. Every doubt counter stayed open till 8 PM before exams.',
+                    date: '1 month ago'
+                },
+                {
+                    id: 103,
+                    name: 'Mrs. Poonam Agarwal',
+                    role: 'Parent (Class 12 ISC)',
+                    rating: 5,
+                    text: 'My daughter jumped from 78% in Class 11 to 96.4% in Class 12 Boards. Regular SMS attendance and test score updates kept us stress-free.',
+                    date: '1 month ago'
+                }
+            ],
+            leads: []
+        };
+
+        // Load state from localStorage or fallback to defaultState
+        let appState = loadState();
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    return { ...defaultState, ...JSON.parse(saved) };
+                }
+            } catch (e) {
+                console.error('Failed to read localStorage:', e);
+            }
+            return JSON.parse(JSON.stringify(defaultState));
+        }
+
+        function persistState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error('Failed to save to localStorage:', e);
+            }
+        }
+
+        // Apply Theme to Document Root
+        function applyTheme(themeName) {
+            if (themeName === 'navy') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', themeName);
+            }
+            // Highlight selected theme card in Owner Panel
+            document.querySelectorAll('.theme-choice').forEach(btn => {
+                if (btn.dataset.themeChoice === themeName) {
+                    btn.classList.add('border-primary', 'bg-slate-50');
+                    btn.classList.remove('border-slate-200');
+                } else {
+                    btn.classList.remove('border-primary', 'bg-slate-50');
+                    btn.classList.add('border-slate-200');
+                }
+            });
+        }
+
+        // Render All Dynamic UI Sections
+        function renderAll() {
+            applyTheme(appState.theme);
+
+            // Branding & Contact
+            document.getElementById('display-institute-name').textContent = appState.instituteName;
+            document.getElementById('footer-institute-name').textContent = appState.instituteName;
+            document.getElementById('copyright-name').textContent = appState.instituteName;
+            document.getElementById('display-tagline').textContent = appState.tagline;
+            document.getElementById('display-announcement').textContent = appState.announcement;
+            document.getElementById('display-phone').textContent = appState.phone;
+            document.getElementById('display-address').textContent = appState.address;
+
+            const cleanPhone = appState.phone.replace(/[^0-9]/g, '');
+            document.getElementById('whatsapp-link').href = `https://wa.me/${cleanPhone}?text=Hello%20${encodeURIComponent(appState.instituteName)},%20I%20would%20like%20to%20enquire%20about%20admissions.`;
+            document.getElementById('floating-whatsapp').href = `https://wa.me/${cleanPhone}`;
+
+            renderCourses();
+            renderToppers();
+            renderReviews();
+            populateEnquiryCourseSelect();
+            lucide.createIcons();
+        }
+
+        function getStatusBadgeStyle(status) {
+            if (status === 'Seats Filling Fast') {
+                return 'bg-amber-100 text-amber-800 border-amber-200';
+            } else if (status === 'Open') {
+                return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+            } else {
+                return 'bg-rose-100 text-rose-800 border-rose-200';
+            }
+        }
+
+        function renderCourses() {
+            const grid = document.getElementById('courses-grid');
+            grid.innerHTML = appState.courses.map(course => {
+                const isFull = course.status === 'Full';
+                return `
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="text-xs font-bold text-primary bg-slate-100 px-3 py-1 rounded-full">${escapeHTML(course.badge)}</span>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border ${getStatusBadgeStyle(course.status)}">
+                                • ${escapeHTML(course.status)}
+                            </span>
+                        </div>
+
+                        <h3 class="text-xl font-extrabold text-primary">${escapeHTML(course.title)}</h3>
+                        <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">${escapeHTML(course.description)}</p>
+
+                        <ul class="mt-5 space-y-2 border-t border-slate-100 pt-4">
+                            ${course.highlights.map(item => `
+                                <li class="flex items-center gap-2 text-xs font-medium text-slate-700">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-accent shrink-0"></i>
+                                    <span>${escapeHTML(item)}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-slate-100 space-y-4">
+                        <div class="flex items-center justify-between text-xs text-slate-500">
+                            <span class="flex items-center gap-1.5 font-medium">
+                                <i data-lucide="clock" class="w-4 h-4 text-primary"></i>
+                                ${escapeHTML(course.timing)}
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="block text-[11px] text-slate-400 uppercase font-semibold">Course Fee</span>
+                                <span class="text-xl font-extrabold text-primary">${escapeHTML(course.fee)}</span>
+                            </div>
+
+                            <button
+                                onclick="openEnquiryModal('${escapeHTML(course.title)}')"
+                                ${isFull ? 'disabled' : ''}
+                                class="${isFull ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'bg-primary hover:bg-primaryDark text-white shadow-sm'} font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition">
+                                ${isFull ? 'Batch Full' : 'Enquire / Enroll'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function renderToppers() {
+            const grid = document.getElementById('toppers-grid');
+            grid.innerHTML = appState.toppers.map(topper => {
+                const initials = topper.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+                return `
+                <div class="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:shadow-lg transition-all text-center group">
+                    <div class="w-16 h-16 rounded-2xl bg-primary text-accent font-serif font-bold text-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-105 transition-transform shadow-sm">
+                        ${escapeHTML(initials)}
+                    </div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-accentLight text-accent font-bold text-[11px] uppercase tracking-wider mb-2">
+                        ${escapeHTML(topper.exam)}
+                    </span>
+                    <h3 class="text-lg font-extrabold text-slate-900">${escapeHTML(topper.name)}</h3>
+                    <p class="text-base font-extrabold text-primary mt-1">${escapeHTML(topper.score)}</p>
+                    <p class="text-xs text-slate-500 mt-1">${escapeHTML(topper.batch || 'Classroom Scholar')}</p>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function renderReviews() {
+            const list = document.getElementById('reviews-list');
+            list.innerHTML = appState.reviews.map(rev => {
+                const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
+                return `
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-base">${escapeHTML(rev.name)}</h4>
+                            <p class="text-xs text-slate-500">${escapeHTML(rev.role)} • ${escapeHTML(rev.date)}</p>
+                        </div>
+                        <span class="text-amber-500 text-sm tracking-widest font-bold">${stars}</span>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">"${escapeHTML(rev.text)}"</p>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function populateEnquiryCourseSelect() {
+            const select = document.getElementById('enq-course');
+            select.innerHTML = appState.courses.map(c =>
+                `<option value="${escapeHTML(c.title)}">${escapeHTML(c.title)} (${escapeHTML(c.status)})</option>`
+            ).join('') + `<option value="Scholarship Cum Admission Test">Scholarship Cum Admission Test (2027-28)</option>`;
+        }
+
+        // Review Submission Handler
+        function handleReviewSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('rev-name').value.trim();
+            const role = document.getElementById('rev-role').value.trim();
+            const rating = parseInt(document.getElementById('rev-rating').value, 10) || 5;
+            const text = document.getElementById('rev-text').value.trim();
+
+            if (!name || !role || !text) return;
+
+            appState.reviews.unshift({
+                id: Date.now(),
+                name,
+                role,
+                rating,
+                text,
+                date: 'Just now'
+            });
+
+            persistState();
+            renderReviews();
+            e.target.reset();
+        }
+
+        // Enquiry Modal Controls
+        function openEnquiryModal(presetSubject) {
+            document.getElementById('enquiry-form-container').classList.remove('hidden');
+            document.getElementById('enquiry-success-container').classList.add('hidden');
+
+            const titleEl = document.getElementById('enquiry-modal-title');
+            titleEl.textContent = presetSubject === 'Free Demo Class' ? 'Book Free Demo Class' : `Enquire: ${presetSubject}`;
+
+            const select = document.getElementById('enq-course');
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === presetSubject) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+
+            const modal = document.getElementById('enquiry-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function handleEnquirySubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('enq-name').value.trim();
+            const phone = document.getElementById('enq-phone').value.trim();
+            const course = document.getElementById('enq-course').value;
+            const batch = document.getElementById('enq-batch').value;
+
+            appState.leads.unshift({
+                id: Date.now(),
+                name,
+                phone,
+                course,
+                batch,
+                timestamp: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+            });
+            persistState();
+
+            document.getElementById('enquiry-success-msg').textContent =
+                `Thank you, ${name}! Your seat for ${course} (${batch}) is reserved. Our counselor will call ${phone} shortly.`;
+            document.getElementById('enquiry-form-container').classList.add('hidden');
+            document.getElementById('enquiry-success-container').classList.remove('hidden');
+            e.target.reset();
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // =====================================================================
+        // OWNER PANEL AUTH & NO-CODE STUDIO LOGIC
+        // =====================================================================
+        function openOwnerAuth() {
+            document.getElementById('owner-auth-error').classList.add('hidden');
+            document.getElementById('owner-password-input').value = '';
+            const modal = document.getElementById('owner-auth-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('owner-password-input').focus(), 100);
+        }
+
+        function verifyOwnerLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById('owner-password-input').value;
+            if (pass === 'admin123') {
+                closeModal('owner-auth-modal');
+                openOwnerStudio();
+            } else {
+                document.getElementById('owner-auth-error').classList.remove('hidden');
+            }
+        }
+
+        function openOwnerStudio() {
+            // Populate General Fields
+            document.getElementById('edit-institute-name').value = appState.instituteName;
+            document.getElementById('edit-tagline').value = appState.tagline;
+            document.getElementById('edit-announcement').value = appState.announcement;
+            document.getElementById('edit-phone').value = appState.phone;
+            document.getElementById('edit-address').value = appState.address;
+
+            applyTheme(appState.theme);
+            renderOwnerCoursesEditor();
+            renderOwnerToppersEditor();
+            renderOwnerLeadsList();
+
+            const studio = document.getElementById('owner-studio-modal');
+            studio.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function switchOwnerTab(tabKey) {
+            document.querySelectorAll('.owner-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`owner-tab-${tabKey}`).classList.remove('hidden');
+
+            document.querySelectorAll('.owner-tab-btn').forEach(btn => {
+                btn.classList.remove('border-primary', 'text-primary', 'font-bold');
+                btn.classList.add('border-transparent', 'text-slate-500', 'font-semibold');
+            });
+            const activeBtn = document.getElementById(`tab-btn-${tabKey}`);
+            activeBtn.classList.add('border-primary', 'text-primary', 'font-bold');
+            activeBtn.classList.remove('border-transparent', 'text-slate-500', 'font-semibold');
+        }
+
+        function updateTheme(themeName) {
+            appState.theme = themeName;
+            persistState();
+            renderAll();
+        }
+
+        function saveGeneralSettings() {
+            appState.instituteName = document.getElementById('edit-institute-name').value || defaultState.instituteName;
+            appState.tagline = document.getElementById('edit-tagline').value || defaultState.tagline;
+            appState.announcement = document.getElementById('edit-announcement').value || defaultState.announcement;
+            appState.phone = document.getElementById('edit-phone').value || defaultState.phone;
+            appState.address = document.getElementById('edit-address').value || defaultState.address;
+
+            persistState();
+            renderAll();
+        }
+
+        function renderOwnerCoursesEditor() {
+            const container = document.getElementById('owner-courses-editor');
+            container.innerHTML = appState.courses.map((course, idx) => `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-primary text-sm">${escapeHTML(course.title)}</h4>
+                        <span class="text-xs text-slate-400">Course #${idx + 1}</span>
+                    </div>
+                    <div class="grid sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Course Fee (₹)</label>
+                            <input type="text" value="${escapeHTML(course.fee)}" oninput="updateCourseField(${idx}, 'fee', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Batch Timing</label>
+                            <input type="text" value="${escapeHTML(course.timing)}" oninput="updateCourseField(${idx}, 'timing', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Seat Availability Status</label>
+                            <select onchange="updateCourseField(${idx}, 'status', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                                <option value="Seats Filling Fast" ${course.status === 'Seats Filling Fast' ? 'selected' : ''}>Seats Filling Fast</option>
+                                <option value="Open" ${course.status === 'Open' ? 'selected' : ''}>Open</option>
+                                <option value="Full" ${course.status === 'Full' ? 'selected' : ''}>Full</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateCourseField(index, field, value) {
+            appState.courses[index][field] = value;
+            persistState();
+            renderCourses();
+            populateEnquiryCourseSelect();
+            lucide.createIcons();
+        }
+
+        function renderOwnerToppersEditor() {
+            const container = document.getElementById('owner-toppers-list');
+            container.innerHTML = appState.toppers.map((topper, idx) => `
+                <div class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 bg-white">
+                    <div>
+                        <p class="font-bold text-sm text-slate-900">${escapeHTML(topper.name)}</p>
+                        <p class="text-xs text-primary font-semibold">${escapeHTML(topper.score)} • <span class="text-slate-500">${escapeHTML(topper.exam)}</span></p>
+                    </div>
+                    <button onclick="deleteTopper(${idx})" class="p-2 rounded-xl text-rose-500 hover:bg-rose-50 transition" title="Remove Topper">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function addNewTopper(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-topper-name').value.trim();
+            const score = document.getElementById('new-topper-score').value.trim();
+            const exam = document.getElementById('new-topper-exam').value.trim();
+
+            if (!name || !score || !exam) return;
+
+            appState.toppers.unshift({
+                id: Date.now(),
+                name,
+                score,
+                exam,
+                batch: 'Classroom Program'
+            });
+            persistState();
+            renderToppers();
+            renderOwnerToppersEditor();
+            e.target.reset();
+        }
+
+        function deleteTopper(index) {
+            appState.toppers.splice(index, 1);
+            persistState();
+            renderToppers();
+            renderOwnerToppersEditor();
+        }
+
+        function renderOwnerLeadsList() {
+            const badge = document.getElementById('leads-badge');
+            badge.textContent = appState.leads.length;
+
+            const container = document.getElementById('owner-leads-list');
+            if (appState.leads.length === 0) {
+                container.innerHTML = `<div class="p-6 text-center text-sm text-slate-400 border border-dashed border-slate-200 rounded-2xl">No demo enquiries submitted yet. Try booking a demo on the main page!</div>`;
+                return;
+            }
+
+            container.innerHTML = appState.leads.map(lead => `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <p class="font-bold text-sm text-slate-900">${escapeHTML(lead.name)} <span class="text-xs font-normal text-slate-500">(${escapeHTML(lead.phone)})</span></p>
+                        <p class="text-xs text-primary font-semibold mt-0.5">${escapeHTML(lead.course)} • ${escapeHTML(lead.batch)}</p>
+                    </div>
+                    <span class="text-[11px] text-slate-400">${escapeHTML(lead.timestamp)}</span>
+                </div>
+            `).join('');
+        }
+
+        function clearLeads() {
+            appState.leads = [];
+            persistState();
+            renderOwnerLeadsList();
+        }
+
+        function resetAllDefaults() {
+            localStorage.removeItem(STORAGE_KEY);
+            appState = JSON.parse(JSON.stringify(defaultState));
+            renderAll();
+            openOwnerStudio();
+        }
+
+        // Utility: Prevent XSS when rendering user/editable strings
+        function escapeHTML(str) {
+            if (typeof str !== 'string') return '';
+            return str.replace(/[&<>"']/g, function(m) {
+                return ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                })[m];
+            });
+        }
+
+        // Scroll Reveal Animation Observer
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+        }
+
+        // Initialize on Window Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+            initScrollAnimations();
+        });
+    </script>
+</body>
+</html>
